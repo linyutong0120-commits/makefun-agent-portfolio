@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a card game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <section id="title-screen" class="screen">
+    <div class="title-flames" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="kicker">A DUEL OF FOUR SUITS</p>
+    <h1>EMBERFALL<br><em>DUELS</em></h1>
+    <p class="goal">Spend mana, summon creatures, break the rival hero from <b>30 ♥</b> to zero.</p>
+    <div class="suit-legend" aria-label="The four suits">
+      <span class="suit ember">▲ Ember · burn</span>
+      <span class="suit tide">● Tide · heal &amp; draw</span>
+      <span class="suit thorn">◆ Thorn · guard</span>
+      <span class="suit storm">■ Storm · swift</span>
+    </div>
+    <div class="how">
+      <div><b>1 · Play</b><span>Click a card in hand. Blue gems are its mana cost.</span></div>
+      <div><b>2 · Attack</b><span>Click your glowing creature, then a target. ◆ Guards must be attacked first.</span></div>
+      <div><b>3 · End turn</b><span>Mana grows each round. Watch the rival's intent banner and counter it.</span></div>
+    </div>
+    <button id="start-btn" class="big-btn">▶ &nbsp;Start the duel</button>
+    <p class="keys">Keyboard: <kbd>1</kbd>–<kbd>7</kbd> pick a card · <kbd>Enter</kbd> play it · <kbd>Space</kbd> end turn · <kbd>M</kbd> mute</p>
+  </section>
+
+  <section id="game-screen" class="screen hidden">
+    <header id="hud">
+      <div class="brand">▲ EMBERFALL</div>
+      <div id="turn-banner">Your turn</div>
+      <div class="hud-btns">
+        <button id="help-btn" title="How to play">? Rules</button>
+        <button id="mute-btn" title="Mute (M)">♪ Sound</button>
+        <button id="restart-btn" title="Restart">↻ Restart</button>
+      </div>
+    </header>
+
+    <div id="intent" role="status"></div>
+
+    <div class="side" id="enemy-side">
+      <div class="hero enemy" id="enemy-hero" data-target="hero">
+        <div class="hero-face">♞</div>
+        <div class="hero-meta"><b>Ser Vex, Ash Knight</b><span class="hero-sub">Rival hero</span></div>
+        <div class="hp" id="enemy-hp">30 ♥</div>
+        <div class="mana" id="enemy-mana"></div>
+      </div>
+      <div class="hand-back" id="enemy-hand" aria-label="Rival hand"></div>
+    </div>
+
+    <div class="board" id="enemy-board" aria-label="Rival creatures"></div>
+
+    <div id="midline">
+      <div id="log" aria-live="polite"></div>
+      <button id="end-turn-btn" class="big-btn small">End turn ⏭</button>
+    </div>
+
+    <div class="board" id="player-board" aria-label="Your creatures"></div>
+
+    <div class="side" id="player-side">
+      <div class="hero player" id="player-hero">
+        <div class="hero-face">♜</div>
+        <div class="hero-meta"><b>You, Ember Warden</b><span class="hero-sub" id="deck-count">Deck 20</span></div>
+        <div class="hp" id="player-hp">30 ♥</div>
+        <div class="mana" id="player-mana"></div>
+      </div>
+      <div id="hand" aria-label="Your hand"></div>
+    </div>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <p class="kicker" id="end-kicker">THE DUEL ENDS</p>
+    <h1 id="end-title">VICTORY</h1>
+    <p class="goal" id="end-text"></p>
+    <div class="end-stats" id="end-stats"></div>
+    <button id="again-btn" class="big-btn">↻ &nbsp;Duel again</button>
+  </section>
+
+  <div id="help" class="hidden" role="dialog" aria-label="Rules">
+    <div class="help-card">
+      <h2>How Emberfall works</h2>
+      <ul>
+        <li><b>Goal:</b> reduce Ser Vex from 30 ♥ to 0 before he does the same to you.</li>
+        <li><b>Mana:</b> you gain one more mana crystal each round (up to 8) and refill every turn. A card's blue gem is its cost.</li>
+        <li><b>Creatures</b> show ⚔ attack and ♥ health. They attack once per turn, starting the turn after they arrive — unless they are <b>Swift</b>.</li>
+        <li><b>◆ Guard</b> creatures must be attacked before anything behind them. <b>▲ Burn</b> spells deal damage, <b>● Tide</b> heals and draws, <b>■ Storm</b> strikes fast.</li>
+        <li>When creatures fight, both deal their ⚔ to each other. Spells that need a target glow gold: click the target.</li>
+        <li>The banner under the header tells you what Ser Vex is planning. Counter it.</li>
+      </ul>
+      <button id="help-close" class="big-btn small">Back to the duel</button>
+    </div>
+  </div>
+  <div id="toast" class="hidden"></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
